@@ -1,0 +1,272 @@
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#loader{
+    width:100%;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+#loader h1{
+    font-size:80px;
+    animation:beat 1s infinite;
+}
+
+#loader h2{
+    margin:10px;
+    font-size:40px;
+}
+
+#loader p{
+    font-size:20px;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+#main{
+    width:100%;
+    height:100vh;
+    padding: 30px 0;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+.container{
+    width:80%;
+    max-width:700px;
+    padding:40px;
+    margin:40px auto;
+    text-align:center;
+
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    box-shadow:0 20px 45px rgba(0,0,0,.25);
+
+    animation:fade .8s;
+}
+
+#startBtn{
+    margin-top:30px;
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#startBtn:hover{
+    transform:scale(1.1);
+}
+.memory-photo{
+    width:260px;
+    height:360px;
+    object-fit:cover;
+    border-radius:20px;
+    margin:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+    transition:.5s;
+    animation:zoom 8s infinite alternate;
+}
+
+.memory-photo:hover{
+    transform:scale(1.08);
+}
+
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    transition:.4s;
+    margin-top:20px;
+}
+
+button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 30px rgba(255,75,43,.4);
+}
+/* Step 7 - Page Animation */
+
+.container{
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+/* Floating Hearts */
+
+#hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:24px;
+    animation:floatHeart 8s linear infinite;
+    opacity:.8;
+}
+
+@keyframes floatHeart{
+    0%{
+        transform:translateY(100vh) scale(.5);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120px) scale(1.5);
+        opacity:0;
+    }
+}
+/* Romantic Rain */
+
+#rain{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.drop{
+    position:absolute;
+    width:2px;
+    height:20px;
+    background:rgba(255,255,255,.5);
+    animation:rainFall linear infinite;
+}
+
+@keyframes rainFall{
+    from{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+
+    to{
+        transform:translateY(110vh);
+        opacity:1;
+    }
+}#fireflies{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+}
+
+.firefly{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#fff8a6;
+    border-radius:50%;
+    box-shadow:0 0 10px #fff176, 0 0 20px #fff176;
+    animation:fly 8s linear infinite;
+}
+
+@keyframes fly{
+    0%{
+        transform:translate(0,0);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    50%{
+        transform:translate(100px,-120px);
+    }
+    80%{
+        opacity:1;
+    }
+    100%{
+        transform:translate(-80px,-250px);
+        opacity:0;
+    }
+}.letter-box{
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    line-height:1.8;
+    box-shadow:0 0 25px rgba(255,255,255,0.3);
+}
+
+#loveLetter{
+    font-size:20px;
+    white-space:pre-wrap;
+    min-height:250px;
+}
